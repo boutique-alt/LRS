@@ -223,3 +223,104 @@ body {
     gap: 3.5rem;
   }
 }
+
+/* Header Brand & Desktop Nav Scaling — Prevents "SOCIE..." truncation at 1280px–1366px */
+.lrs-brand-title {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  color: #172333;
+}
+
+.lrs-brand-tagline {
+  font-family: var(--font-nav);
+  font-size: 7px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #334155;
+}
+
+@media (min-width: 375px) {
+  .lrs-brand-title {
+    font-size: 16px;
+  }
+  .lrs-brand-tagline {
+    font-size: 7.5px;
+    letter-spacing: 0.07em;
+  }
+}
+
+@media (min-width: 640px) {
+  .lrs-brand-title {
+    font-size: 20px;
+  }
+  .lrs-brand-tagline {
+    font-size: 9px;
+    letter-spacing: 0.12em;
+  }
+}
+
+@media (min-width: 1024px) {
+  .lrs-brand-title {
+    color: #07172e;
+  }
+}
+
+@media (min-width: 1280px) {
+  .lrs-brand-title {
+    font-size: 18px;
+  }
+  .lrs-brand-tagline {
+    font-size: 8px;
+    letter-spacing: 0.09em;
+  }
+}
+
+@media (min-width: 1400px) {
+  .lrs-brand-title {
+    font-size: 22px;
+  }
+  .lrs-brand-tagline {
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+  }
+}
+
+.lrs-nav-link {
+  white-space: nowrap;
+  border-radius: 9999px;
+  padding: 0.45rem 0.65rem;
+  font-size: 12.5px;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.lrs-nav-link-active {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.lrs-nav-cta {
+  padding: 0.5rem 1rem;
+  font-size: 12.5px;
+}
+
+@media (min-width: 1400px) {
+  .lrs-nav-link {
+    padding: 0.5rem 0.875rem;
+    font-size: 13.5px;
+  }
+  .lrs-nav-link-active {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+  .lrs-nav-cta {
+    padding: 0.625rem 1.5rem;
+    font-size: 13.5px;
+  }
+}

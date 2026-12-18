@@ -48,14 +48,14 @@ export function Navbar() {
 
       {/* B. Main Sticky Header (Warm Cream on Mobile, Warm Ivory on Desktop) */}
       <div className="bg-[#F8F0E3] lg:bg-[#F8F5ED]/98 backdrop-blur-md border-b border-[#E8D5B0] lg:border-[#E5DEC9]">
-        <div className="mx-auto flex max-w-[1380px] items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-10">
+        <div className="mx-auto flex max-w-[1380px] items-center justify-between gap-2 px-4 py-3 sm:px-6 xl:gap-3 xl:px-6 2xl:gap-4 2xl:px-10">
           {/* Left: Actual LRS Logo + Organization Name & Tagline */}
           <Link
             href="/"
-            className="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3 xl:flex-initial group"
+            className="flex shrink-0 items-center gap-2 sm:gap-3 group"
             onClick={() => setMobileOpen(false)}
           >
-            <div className="relative h-11 w-11 shrink-0 rounded-full border border-[#D5A43F]/60 bg-[#F8F0E3] p-0.5 shadow-sm transition-transform duration-200 group-hover:scale-105 sm:h-12 sm:w-12">
+            <div className="relative h-10 w-10 shrink-0 rounded-full border border-[#D5A43F]/60 bg-[#F8F0E3] p-0.5 shadow-sm transition-transform duration-200 group-hover:scale-105 min-[390px]:h-11 min-[390px]:w-11 sm:h-12 sm:w-12">
               <Image
                 src="/images/lrs-logo.png"
                 alt="Legal Relief Society Crest Logo"
@@ -65,11 +65,11 @@ export function Navbar() {
                 priority
               />
             </div>
-            <div className="min-w-0 leading-tight">
-              <span className="block truncate font-editorial text-[15px] min-[375px]:text-[16px] font-bold tracking-[0.03em] text-[#172333] lg:text-[#07172E] sm:text-[22px]">
+            <div className="leading-tight">
+              <span className="lrs-brand-title block">
                 LEGAL RELIEF SOCIETY
               </span>
-              <span className="mt-0.5 block truncate font-nav text-[7px] min-[375px]:text-[7.5px] font-semibold uppercase tracking-[0.04em] min-[375px]:tracking-[0.08em] text-[#334155] sm:text-[9.5px] sm:tracking-[0.15em]">
+              <span className="lrs-brand-tagline mt-0.5 block">
                 {SITE_INFO.mottoPrimary.replaceAll(" - ", " • ")}
               </span>
             </div>
@@ -78,7 +78,7 @@ export function Navbar() {
           {/* Center: Horizontal Desktop Navigation */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden items-center gap-1 font-nav xl:flex 2xl:gap-2"
+            className="hidden items-center gap-0.5 font-nav xl:flex 2xl:gap-1.5"
           >
             {SITE_INFO.navItems.map((item) => {
               const isActive =
@@ -91,9 +91,9 @@ export function Navbar() {
                   key={item.href}
                   href={item.href}
                   aria-current={isActive ? "page" : undefined}
-                  className={`whitespace-nowrap rounded-full px-3.5 py-2 text-[13.5px] transition-colors ${
+                  className={`lrs-nav-link ${
                     isActive
-                      ? "bg-[#07172E] px-5 font-semibold text-[#F8F5ED] shadow-sm"
+                      ? "lrs-nav-link-active bg-[#07172E] font-semibold text-[#F8F5ED] shadow-sm"
                       : "font-medium text-[#1E293B] hover:bg-[#EFE8D8]/80 hover:text-[#07172E]"
                   }`}
                 >
@@ -107,7 +107,7 @@ export function Navbar() {
           <div className="flex shrink-0 items-center gap-3">
             <Link
               href="/services#consultation-form"
-              className="hidden whitespace-nowrap items-center gap-2 rounded-full bg-gradient-to-r from-[#C89B3F] to-[#D5A84F] px-6 py-2.5 font-nav text-[13.5px] font-semibold text-white shadow-sm transition-all hover:from-[#D5A84F] hover:to-[#E9BD68] hover:shadow-md sm:inline-flex"
+              className="lrs-nav-cta hidden whitespace-nowrap items-center gap-2 rounded-full bg-gradient-to-r from-[#C89B3F] to-[#D5A84F] font-nav font-semibold text-white shadow-sm transition-all hover:from-[#D5A84F] hover:to-[#E9BD68] hover:shadow-md sm:inline-flex"
             >
               <span>Consult Now</span>
               <ArrowRight className="h-4 w-4" />
