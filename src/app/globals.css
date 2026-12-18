@@ -1,26 +1,225 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f8f5ed;
+  --foreground: #1a202c;
+  --navy: #07172e;
+  --navy-secondary: #102542;
+  --navy-deep: #061326;
+  --ivory: #f8f5ed;
+  --parchment: #efe8d8;
+  --card-cream: #f4e6ca;
+  --gold: #d5a84f;
+  --gold-warm: #e9bd68;
+  --gold-dark: #a67b20;
+  --gold-light: #e9bd68;
+  --text-secondary: #d5dce7;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-navy: var(--navy);
+  --color-navy-secondary: var(--navy-secondary);
+  --color-navy-deep: var(--navy-deep);
+  --color-ivory: var(--ivory);
+  --color-parchment: var(--parchment);
+  --color-card-cream: var(--card-cream);
+  --color-gold: var(--gold);
+  --color-gold-warm: var(--gold-warm);
+  --color-gold-dark: var(--gold-dark);
+  --color-gold-light: var(--gold-light);
+  --color-text-secondary: var(--text-secondary);
+  --font-serif: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-nav: var(--font-manrope), var(--font-inter), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--ivory);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+/* Custom heritage judicial utilities */
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-nav {
+  font-family: var(--font-nav);
+}
+
+.gold-hairline {
+  border-color: rgba(213, 168, 79, 0.35);
+}
+
+.judicial-pattern {
+  background-image: radial-gradient(
+      circle at 20% 20%,
+      rgba(213, 168, 79, 0.08) 0%,
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 80% 80%,
+      rgba(213, 168, 79, 0.06) 0%,
+      transparent 45%
+    );
+}
+
+.arch-frame {
+  border-top-left-radius: 9999px;
+  border-top-right-radius: 9999px;
+  border-bottom-left-radius: 1rem;
+  border-bottom-right-radius: 1rem;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.35s ease-out forwards;
+}
+
+/* Hide scrollbars cleanly for swipeable mobile card rows */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Deterministic mobile hero geometry & editorial scale (< 1024px) */
+.lrs-mobile-hero-art {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 62%;
+  pointer-events: none;
+}
+
+.lrs-mobile-hero-copy {
+  position: relative;
+  z-index: 10;
+  max-width: 62%;
+}
+
+.lrs-mobile-hero-title {
+  font-family: var(--font-serif);
+  font-size: 29px;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: #101f32;
+}
+
+@media (min-width: 375px) {
+  .lrs-mobile-hero-title {
+    font-size: 31px;
+  }
+}
+
+@media (min-width: 390px) {
+  .lrs-mobile-hero-copy {
+    max-width: 60%;
+  }
+  .lrs-mobile-hero-title {
+    font-size: 33px;
+  }
+}
+
+@media (min-width: 414px) {
+  .lrs-mobile-hero-title {
+    font-size: 36px;
+  }
+}
+
+@media (min-width: 640px) {
+  .lrs-mobile-hero-art {
+    width: 56%;
+  }
+  .lrs-mobile-hero-copy {
+    max-width: 56%;
+  }
+}
+
+.lrs-mobile-pillar-card {
+  width: 256px;
+  flex-shrink: 0;
+  scroll-snap-align: start;
+}
+
+@media (min-width: 390px) {
+  .lrs-mobile-pillar-card {
+    width: 272px;
+  }
+}
+
+@media (min-width: 768px) {
+  .lrs-mobile-pillar-card {
+    width: auto;
+    flex-shrink: 1;
+  }
+}
+
+/* Section 2 About / Chairman two-column proportions & 3D book perspective */
+.lrs-about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 3rem;
+}
+
+@media (min-width: 1024px) {
+  .lrs-about-grid {
+    grid-template-columns: 46% minmax(0, 1fr);
+    gap: 3rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .lrs-about-grid {
+    gap: 4rem;
+  }
+}
+
+.lrs-book-tilt {
+  transform: perspective(900px) rotateY(6deg);
+}
+
+/* Section 6 Contact / Trust Hub two-column desktop proportions (~43% / ~55%) */
+.lrs-contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 2.5rem;
+}
+
+@media (min-width: 1024px) {
+  .lrs-contact-grid {
+    grid-template-columns: 43% minmax(0, 1fr);
+    gap: 3rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .lrs-contact-grid {
+    gap: 3.5rem;
+  }
 }
