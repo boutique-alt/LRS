@@ -34,7 +34,8 @@ export const SITE_INFO = {
     },
   ],
   contact: {
-    address: "[Registered Trust Office Address — Pending from LRS]",
+    address:
+      "R D Kakra, Advocate, 2, India Exchange Place, 2nd Floor, R.no 16, UCO Bank Building, Infront of Jute House, Kolkata - 700001",
     cityState: "Kolkata, West Bengal • Pan-India Outreach",
     phone: "[Official Phone / Helpline — Pending]",
     email: "[Official Contact Email — Pending]",
@@ -42,7 +43,7 @@ export const SITE_INFO = {
     mapEmbedUrl: "", // Paste Google Maps Embed iframe URL when available
     mapDirectionsUrl: "", // Paste Google Maps share link when available
     pendingNotice:
-      "Office address, helpline numbers, Google Maps location, and bank details will be updated upon client confirmation.",
+      "Helpline numbers, official email, Google Maps embed link, and bank details will be updated upon client confirmation.",
   },
   bankDetails: [
     {
