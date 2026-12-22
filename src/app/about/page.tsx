@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Award, CheckCircle2, Quote, Scale } from "lucide-react";
+import { ArrowRight, Award, CheckCircle2, Landmark, Quote, Scale } from "lucide-react";
 import { PageBanner } from "@/components/PageBanner";
-import { PendingBanner } from "@/components/PendingBanner";
 import { SectionHeader } from "@/components/SectionHeader";
 import { BOOK_DATA } from "@/data/book";
 import { SITE_INFO } from "@/data/site";
@@ -11,19 +10,18 @@ import { SITE_INFO } from "@/data/site";
 export const metadata: Metadata = {
   title: "About Us & Chairman's Message",
   description:
-    "About Legal Relief Society (Est. 2015), Message from Chairman Shri R. D. Kakra (Advocate, Calcutta High Court), and editorial leadership.",
+    "About Legal Relief Society (Est. 2015), Message from Founder Chairman Shri R. D. Kakra (Pages xv & xvi), and editorial leadership.",
 };
 
 export default function AboutPage() {
-  const { chairmanMessage } = BOOK_DATA.pendingBookSections;
-  const { author, coAuthor } = BOOK_DATA;
+  const { author, coAuthor, chairmanMessage } = BOOK_DATA;
 
   return (
     <>
       <PageBanner
         eyebrow="About Us"
         title="Legal Relief Society & Leadership"
-        description={`A Registered Trust established in ${SITE_INFO.establishedYear} to foster legal awareness, education, and practical succession empowerment across India.`}
+        description={`A Registered Trust established on 5th February, ${SITE_INFO.establishedYear} to foster legal awareness, education, and practical succession empowerment across India.`}
         breadcrumbLabel="About Us"
       />
 
@@ -101,35 +99,58 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Message from Chairman (Book Pages xv & xvi) */}
+      {/* Official Message from Chairman (Book Pages xv & xvi) */}
       <section className="bg-ivory py-16 sm:py-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <PendingBanner
-            reference={`Book Reference: ${chairmanMessage.bookPages}`}
-            message={chairmanMessage.summaryNote}
-          />
-
-          <div className="mt-8 rounded-2xl border border-gold/40 bg-white p-8 sm:p-10 shadow-sm">
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-gold-dark">
-              <Quote className="h-4 w-4" />
-              <span>Message from the Chairman ({chairmanMessage.bookPages})</span>
+          <div className="rounded-2xl border border-gold/40 bg-white p-8 sm:p-10 shadow-sm">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-gold-dark">
+                <Quote className="h-4 w-4" />
+                <span>Message from the Chairman ({chairmanMessage.bookPages})</span>
+              </div>
+              <span className="rounded-full bg-ivory px-3 py-1 text-[11px] font-semibold text-navy">
+                16th July, 2026
+              </span>
             </div>
+
             <h2 className="mt-3 font-editorial text-3xl font-semibold text-navy sm:text-4xl">
               {chairmanMessage.heading}
             </h2>
 
+            {/* Key Statutory Milestone Highlight Box */}
+            <div className="mt-6 rounded-xl border border-gold/40 bg-navy p-5 text-white">
+              <div className="flex items-start gap-3">
+                <Landmark className="mt-0.5 h-5 w-5 shrink-0 text-gold" />
+                <p className="text-xs leading-relaxed text-slate-200 sm:text-sm">
+                  <strong className="text-gold-light">
+                    Historic Legal Reform Highlighted:
+                  </strong>{" "}
+                  Through the <em>Repealing and Amending Act, 2025</em> (passed
+                  December 26, 2025), Section 213 of the{" "}
+                  <em>Indian Succession Act, 1925</em> has been deleted—removing
+                  the mandatory Probate requirement across India effective April
+                  1, 2026.
+                </p>
+              </div>
+            </div>
+
             <div className="mt-6 space-y-5 text-base leading-relaxed text-slate-700">
-              {chairmanMessage.placeholderParagraphs.map((para, idx) => (
+              {chairmanMessage.paragraphs.map((para, idx) => (
                 <p key={idx}>{para}</p>
               ))}
             </div>
 
             <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-stone-200 pt-6">
               <div>
-                <p className="font-editorial text-xl font-semibold text-navy">
-                  {author.name}
+                <p className="font-editorial text-xl font-bold text-navy">
+                  {chairmanMessage.authorName}
                 </p>
-                <p className="text-xs text-slate-600">{author.role}</p>
+                <p className="text-xs font-semibold text-gold-dark">
+                  {chairmanMessage.authorTitle}
+                </p>
+                <p className="text-xs text-slate-500">
+                  {chairmanMessage.locationDate}
+                </p>
               </div>
               <Link
                 href="/services#consultation-form"
