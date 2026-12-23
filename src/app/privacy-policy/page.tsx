@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageBanner } from "@/components/PageBanner";
+import { SITE_INFO } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -39,8 +40,14 @@ export default function PrivacyPolicyPage() {
             </p>
             <p>
               To request updates or deletion of your submitted contact records,
-              please write to our official Trust email once published on the
-              Contact Us page.
+              please write to our official Trust email at{" "}
+              <a
+                href={`mailto:${SITE_INFO.contact.email}`}
+                className="font-semibold text-gold-dark underline"
+              >
+                {SITE_INFO.contact.email}
+              </a>
+              .
             </p>
           </div>
         </div>

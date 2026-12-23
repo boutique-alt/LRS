@@ -117,15 +117,35 @@ export function Footer() {
             <ul className="mt-4 space-y-3 text-sm">
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-                <span>{SITE_INFO.contact.address}</span>
+                <span>
+                  {SITE_INFO.contact.address}
+                  <span className="mt-0.5 block text-xs text-slate-400">
+                    {SITE_INFO.contact.addressLandmark}
+                  </span>
+                </span>
               </li>
-              <li className="flex items-center gap-2.5">
-                <Phone className="h-4 w-4 shrink-0 text-gold" />
-                <span>{SITE_INFO.contact.phone}</span>
+              <li className="flex items-start gap-2.5">
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+                <div className="space-y-1">
+                  <a
+                    href={`tel:${SITE_INFO.contact.phone.replace(/[^0-9+]/g, "")}`}
+                    className="block transition-colors hover:text-gold-light"
+                  >
+                    {SITE_INFO.contact.phone}
+                  </a>
+                  <p className="text-xs text-slate-400">
+                    Mob: {SITE_INFO.contact.mobileNumbers.join(" / ")}
+                  </p>
+                </div>
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail className="h-4 w-4 shrink-0 text-gold" />
-                <span>{SITE_INFO.contact.email}</span>
+                <a
+                  href={`mailto:${SITE_INFO.contact.email}`}
+                  className="transition-colors hover:text-gold-light break-all"
+                >
+                  {SITE_INFO.contact.email}
+                </a>
               </li>
             </ul>
             <Link

@@ -4,6 +4,7 @@ import {
   ArrowRight,
   BookOpen,
   CheckCircle2,
+  ExternalLink,
   FileText,
   Scale,
   Sparkles,
@@ -14,6 +15,7 @@ import { LeadForm } from "@/components/LeadForm";
 import { PageBanner } from "@/components/PageBanner";
 import { SectionHeader } from "@/components/SectionHeader";
 import { BOOK_DATA } from "@/data/book";
+import { SITE_INFO } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Publication — Wills & Bequests: Vision to Action",
@@ -97,7 +99,7 @@ export default function PublicationPage() {
               </ul>
             </div>
 
-            <div className="mt-8 flex flex-wrap gap-4">
+            <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href="#order-book"
                 className="inline-flex items-center gap-2 rounded-full bg-gold px-7 py-3.5 text-sm font-semibold text-navy shadow-sm hover:bg-gold-warm"
@@ -105,6 +107,15 @@ export default function PublicationPage() {
                 <BookOpen className="h-4 w-4" />
                 <span>Request / Order Copy ({BOOK_DATA.price})</span>
                 <ArrowRight className="h-4 w-4" />
+              </a>
+              <a
+                href={SITE_INFO.bookOrderFormUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-navy px-6 py-3.5 text-sm font-semibold text-white shadow-sm hover:bg-navy-deep"
+              >
+                <span>Order via Google Form</span>
+                <ExternalLink className="h-4 w-4 text-gold-light" />
               </a>
               <Link
                 href="/faq"
@@ -293,7 +304,7 @@ export default function PublicationPage() {
               title={`Order Wills & Bequests (${BOOK_DATA.price})`}
               description="Submit your contact details to request copies of the publication. Submissions are captured cleanly for LRS dispatch & Google Sheet records."
             />
-            <div className="rounded-2xl border border-stone-200 bg-ivory p-5 text-sm text-slate-700 space-y-2">
+            <div className="rounded-2xl border border-stone-200 bg-ivory p-5 text-sm text-slate-700 space-y-2.5">
               <p>
                 <strong className="text-navy">Title:</strong> {BOOK_DATA.title}:{" "}
                 {BOOK_DATA.subtitle}
@@ -306,16 +317,43 @@ export default function PublicationPage() {
                 <strong className="text-navy">Publisher:</strong>{" "}
                 Legal Relief Society (LRS)
               </p>
-              <p className="pt-2 text-xs text-slate-500">
-                For bank transfer / NEFT details, please visit{" "}
+
+              <div className="mt-3 border-t border-stone-200 pt-3 text-xs space-y-1">
+                <p className="font-semibold uppercase tracking-wider text-gold-dark">
+                  Amount May Be Remitted To:
+                </p>
+                <p>
+                  <strong className="text-navy">Bank:</strong> Union Bank of India, Ezra Street Branch, Kolkata
+                </p>
+                <p>
+                  <strong className="text-navy">A/c No.:</strong>{" "}
+                  <span className="font-mono font-semibold text-navy">007011010000099</span>{" "}
+                  | <strong className="text-navy">IFSC:</strong>{" "}
+                  <span className="font-mono font-semibold text-navy">UBIN0800708</span>
+                </p>
+                <p>
+                  <strong className="text-navy">UPI ID:</strong>{" "}
+                  <span className="font-mono text-navy break-all">{SITE_INFO.contact.upiId}</span>
+                </p>
+              </div>
+
+              <div className="pt-2 flex flex-wrap items-center gap-3">
+                <a
+                  href={SITE_INFO.bookOrderFormUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-navy px-4 py-2 text-xs font-semibold text-white hover:bg-navy-deep"
+                >
+                  <span>Fill Official Google Order Form</span>
+                  <ExternalLink className="h-3.5 w-3.5 text-gold-light" />
+                </a>
                 <Link
                   href="/contact#bank-details"
-                  className="font-semibold text-gold-dark underline"
+                  className="text-xs font-semibold text-gold-dark underline"
                 >
-                  Contact &amp; Bank Details
+                  View UPI QR &amp; Full Bank Details
                 </Link>
-                .
-              </p>
+              </div>
             </div>
           </div>
 

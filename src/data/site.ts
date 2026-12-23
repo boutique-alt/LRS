@@ -16,6 +16,7 @@ export const SITE_INFO = {
   entityType: "A Registered Trust",
   mottoPrimary: "Ethos of Justice - Education - Empowerment",
   mottoSecondary: "Access to Justice for All",
+  bookOrderFormUrl: "https://forms.gle/wf3Fin4qWBb7URt69",
   pillars: [
     {
       title: "Legal Awareness",
@@ -35,41 +36,47 @@ export const SITE_INFO = {
   ],
   contact: {
     address:
-      "R D Kakra, Advocate, 2, India Exchange Place, 2nd Floor, R.no 16, UCO Bank Building, Infront of Jute House, Kolkata - 700001",
+      "2, India Exchange Place, 2nd Floor, Room No. 16, Kolkata - 700001",
+    addressLandmark:
+      "UCO Bank Building (Infront of Jute House) • C/o R. D. Kakra, Advocate",
     cityState: "Kolkata, West Bengal • Pan-India Outreach",
-    phone: "[Official Phone / Helpline — Pending]",
-    email: "[Official Contact Email — Pending]",
+    phone: "033-40064477",
+    phoneSummary: "033-40064477 • +91 98310 52151",
+    mobileNumbers: ["9831052151", "9831725033", "7980828838"],
+    email: "legalreliefsociety@gmail.com",
     officeHours: "Mon – Sat: 10:30 AM – 6:30 PM",
-    mapEmbedUrl: "", // Paste Google Maps Embed iframe URL when available
-    mapDirectionsUrl: "", // Paste Google Maps share link when available
-    pendingNotice:
-      "Helpline numbers, official email, Google Maps embed link, and bank details will be updated upon client confirmation.",
+    mapEmbedUrl:
+      "https://maps.google.com/maps?q=2,+India+Exchange+Place,+Kolkata,+West+Bengal+700001&t=&z=16&ie=UTF8&iwloc=&output=embed",
+    mapDirectionsUrl:
+      "https://www.google.com/maps/search/?api=1&query=2+India+Exchange+Place+Kolkata+700001",
+    panNumber: "AABTL2380D",
+    upiId: "QR919831725033-0099@unionbankofindia",
+    upiQrImage: "/images/lrs-upi-qr.png",
   },
   bankDetails: [
     {
       label: "Account Name",
-      value: "Legal Relief Society (Verify Exact Title)",
-      pending: true,
+      value: "Legal Relief Society",
     },
     {
       label: "Bank Name & Branch",
-      value: "[Bank Name & Branch — Pending from LRS]",
-      pending: true,
+      value: "Union Bank of India — Ezra Street Branch, Kolkata",
     },
     {
       label: "Account Number",
-      value: "[Account Number — Pending from LRS]",
-      pending: true,
+      value: "007011010000099",
     },
     {
       label: "IFSC Code",
-      value: "[IFSC Code — Pending from LRS]",
-      pending: true,
+      value: "UBIN0800708",
     },
     {
-      label: "Account Type",
-      value: "[Savings / Current / Trust — Pending]",
-      pending: true,
+      label: "Trust PAN Number",
+      value: "AABTL2380D",
+    },
+    {
+      label: "BHIM / UPI ID",
+      value: "QR919831725033-0099@unionbankofindia",
     },
   ] as BankDetailField[],
   navItems: [

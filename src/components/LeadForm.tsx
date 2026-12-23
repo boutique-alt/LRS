@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ArrowRight, CheckCircle2, Loader2, ShieldCheck } from "lucide-react";
+import { SITE_INFO } from "@/data/site";
 import { MEMBERSHIP_TIERS } from "@/data/membership";
 
 export type LeadFormType =
@@ -138,8 +139,21 @@ export function LeadForm({
               </p>
               <p className="mt-2 text-sm text-emerald-800">
                 Thank you for contacting Legal Relief Society. Our team will
-                connect with you shortly once official contact &amp; Google Sheet
-                sync channels are active.
+                connect with you shortly—or reach us directly at{" "}
+                <a
+                  href={`tel:${SITE_INFO.contact.phone.replace(/[^0-9+]/g, "")}`}
+                  className="font-semibold underline"
+                >
+                  {SITE_INFO.contact.phone}
+                </a>{" "}
+                or{" "}
+                <a
+                  href={`mailto:${SITE_INFO.contact.email}`}
+                  className="font-semibold underline"
+                >
+                  {SITE_INFO.contact.email}
+                </a>
+                .
               </p>
               <button
                 type="button"

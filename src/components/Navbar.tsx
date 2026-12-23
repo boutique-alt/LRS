@@ -34,14 +34,20 @@ export function Navbar() {
           </div>
 
           <div className="hidden items-center gap-x-8 sm:flex">
-            <span className="inline-flex items-center gap-2 text-[#D5DCE7]">
+            <a
+              href={`tel:${SITE_INFO.contact.phone.replace(/[^0-9+]/g, "")}`}
+              className="inline-flex items-center gap-2 text-[#D5DCE7] transition-colors hover:text-[#E9BD68]"
+            >
               <Phone className="h-3.5 w-3.5 shrink-0 text-[#D5A84F]" />
-              <span>{SITE_INFO.contact.phone}</span>
-            </span>
-            <span className="inline-flex items-center gap-2 text-[#D5DCE7]">
+              <span>{SITE_INFO.contact.phoneSummary}</span>
+            </a>
+            <a
+              href={`mailto:${SITE_INFO.contact.email}`}
+              className="inline-flex items-center gap-2 text-[#D5DCE7] transition-colors hover:text-[#E9BD68]"
+            >
               <Mail className="h-3.5 w-3.5 shrink-0 text-[#D5A84F]" />
               <span>{SITE_INFO.contact.email}</span>
-            </span>
+            </a>
           </div>
         </div>
       </div>
